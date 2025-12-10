@@ -1,0 +1,10 @@
+<input type="hidden" value="[##cms.host.permitid##]" id="permitid-value" />
+<input type="hidden" value="[##cms.host.formid##]" id="formid-value" />
+<script type="text/javascript">
+    for (var i = 0; i < document.getElementsByClassName('formid').length; i++) {
+        document.getElementsByClassName('formid')[i].value = document.getElementById('formid-value').value;
+    }
+    for (var i = 0; i < document.getElementsByClassName('permitid').length; i++) {
+        document.getElementsByClassName('permitid')[i].value = document.getElementById('permitid-value').value;
+    }
+</script>

@@ -1,0 +1,186 @@
+<link href="[##cms.cms.cdn##]/contract/floating/css/floating_style.css" type="text/css" rel="stylesheet" />
+<basis core="external.fly.ws" source="cmsDbService[##cms.query.sid|(2)##]" procedurename="dbsource" name="db">
+    <member name="factorpreform" method="cms" query='{
+        " name": "db",
+        "mid": "20",
+        "member": [
+            {
+                "type": "factorpreform",
+                "dmnid": [##cms.cms.domainid##],
+                "userid": "[##cms.form.userid##]",
+                "agencycounter": "[##cms.form.userid##]",
+                "agencycountername": "[##cms.form.agencycountername##]",
+                "ownerid": [##cms.cms.ownerid##],
+                "lid": "1",
+                "request": "floating_contract",
+                "query": [##cms.json.header##]
+            }
+        ]
+    }' />
+</basis>
+<basis core="group" name="delay">
+    <basis core="inlinesource" name="db">
+        <member name="TypeFactorpreform" format="json" preview=""
+            postsql="select value from [db.TypeFactorpreform] where field = 'type'">
+            {"root":[##db.factorpreform.result##]}</member>
+        <member name="CodeFactorpreform" format="json" preview=""
+            postsql="select value from [db.CodeFactorpreform] where field = 'code'">
+            {"root":[##db.factorpreform.result##]}</member>
+        <member name="DescriptionFactorpreform" format="json" preview=""
+            postsql="select value from [db.DescriptionFactorpreform] where field = 'description'">
+            {"root":[##db.factorpreform.result##]}</member>
+        <member name="Factorid" format="json" preview=""
+            postsql="select value from [db.Factorid] where field = 'factorid'">{"root":[##db.factorpreform.result##]}
+        </member>
+        <member name="Section" format="json" preview=""
+            postsql="select value from [db.Section] where field = 'section'">{"root":[##db.factorpreform.result##]}
+        </member>
+    </basis>
+    <basis core="group" if="[##db.CodeFactorpreform.Value##] = 0">
+        <basis core="external.fly.ws" source="cmsDbService[##cms.query.sid|(2)##]" procedurename="dbsource" name="db">
+            <member name="factoradd" method="cms" query='{
+                "name": "db",
+                "mid": "20",
+                "member": [
+                    {
+                        "type": "factoradd",
+                        "name": "q",
+                        "request": "floating_contract",
+                        "factorid": "[##db.Factorid.Value##]",
+                        "userid": "[##cms.form.userid##]",
+                        "clear": "0",
+                        "bankinfo": "",
+                        "description": ""
+                    }
+                ]
+            }' preview="" />
+        </basis>
+        <basis core="group" name="delay">
+            <basis core="inlinesource" name="db">
+                <member name="CodeFactoradd" format="json" preview=""
+                    postsql="select value from [db.CodeFactoradd] where field = 'code'">
+                    {"root":[##db.factoradd.result##]} </member>
+            </basis>
+            <basis core="group" if="[##db.CodeFactoradd.Value##] = 0 ">
+                <div class="modals">
+                    <div id="createObject" class="modal" style="display: block;">
+                        <div class="modalBackground" onclick="hideModal('createObject');"></div>
+                        <div class="modalContent" data-sys-popup-body="">
+                            <div class="modalTitle">
+                                <span>قرارداد</span>
+                                <span class="closeIcon" onclick="hideModal('createObject')">
+                                    <svg width="14" height="15" viewBox="0 0 14 15" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path data-sys-text="" opacity="0.8"
+                                            d="M8.05223 7.49989L13.3519 13.3409C13.6968 13.7208 13.6968 14.3351 13.3519 14.7151C13.0072 15.095 12.4498 15.095 12.1051 14.7151L6.80521 8.87405L1.50552 14.7151C1.16063 15.095 0.603404 15.095 0.258671 14.7151C-0.0862237 14.3351 -0.0862237 13.7208 0.258671 13.3409L5.55836 7.49989L0.258671 1.65889C-0.0862237 1.27896 -0.0862237 0.66466 0.258671 0.284728C0.430473 0.0952063 0.656366 0 0.882097 0C1.10783 0 1.33356 0.0952063 1.50552 0.284728L6.80521 6.12572L12.1051 0.284728C12.277 0.0952063 12.5028 0 12.7285 0C12.9542 0 13.18 0.0952063 13.3519 0.284728C13.6968 0.66466 13.6968 1.27896 13.3519 1.65889L8.05223 7.49989Z"
+                                            fill="black"></path>
+                                    </svg>
+                                </span>
+                            </div>
+                            <div class="modalBody">
+                                <div class="font_15 mb-5">قراداد با موفقیت ثبت شد</div>
+                                <div>شماره قرارداد : <span class="font_17 font-weight">[##db.Factorid.Value##]</span>
+                                </div>
+                                <div class="modalFooter">
+                                    <div class="modalButtons"><button type="button" class="modalButton accept"
+                                            data-sys-button="" onclick="window.location='/contract/floating'"
+                                            data-btn-createnewuser="" data-new-user=""
+                                            data-new-user-save="برگشت به قرارداد شناوری">برگشت به قرارداد
+                                            شناوری</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <script type="text/javascript">
+                    localStorage.removeItem(`contractFloating_buyer`);
+                    localStorage.removeItem(`contractFloating_product`);
+                    localStorage.removeItem(`contractFloating_passenger`);
+                </script>
+            </basis>
+            <basis core="group" if="[##db.CodeFactoradd.Value##] <> 0 ">
+                <div class="modals">
+                    <div id="createObject" class="modal" style="display: block;">
+                        <div class="modalBackground" onclick="hideModal('createObject');"></div>
+                        <div class="modalContent" data-sys-popup-body="">
+                            <div class="modalTitle">
+                                <span>پیش قرارداد</span>
+                                <span class="closeIcon" onclick="hideModal('createObject')">
+                                    <svg width="14" height="15" viewBox="0 0 14 15" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path data-sys-text="" opacity="0.8"
+                                            d="M8.05223 7.49989L13.3519 13.3409C13.6968 13.7208 13.6968 14.3351 13.3519 14.7151C13.0072 15.095 12.4498 15.095 12.1051 14.7151L6.80521 8.87405L1.50552 14.7151C1.16063 15.095 0.603404 15.095 0.258671 14.7151C-0.0862237 14.3351 -0.0862237 13.7208 0.258671 13.3409L5.55836 7.49989L0.258671 1.65889C-0.0862237 1.27896 -0.0862237 0.66466 0.258671 0.284728C0.430473 0.0952063 0.656366 0 0.882097 0C1.10783 0 1.33356 0.0952063 1.50552 0.284728L6.80521 6.12572L12.1051 0.284728C12.277 0.0952063 12.5028 0 12.7285 0C12.9542 0 13.18 0.0952063 13.3519 0.284728C13.6968 0.66466 13.6968 1.27896 13.3519 1.65889L8.05223 7.49989Z"
+                                            fill="black"></path>
+                                    </svg>
+                                </span>
+                            </div>
+                            <div class="modalBody">
+                                <div class="font_15 mb-5">در ثبت قرارداد خطایی رخ داده است , وضعیت پیش قرارداد :
+                                    [##db.DescriptionFactorpreform.Value##]</div>
+                                <div>شماره پیش قرارداد : <span
+                                        class="font_17 font-weight">[##db.Factorid.Value##]</span></div>
+                                <div class="modalFooter">
+                                    <div class="modalButtons"><button type="button" class="modalButton accept"
+                                            data-sys-button="" onclick="window.location='/contract/floating'"
+                                            data-btn-createnewuser="" data-new-user=""
+                                            data-new-user-save="برگشت به قرارداد شناوری">برگشت به قرارداد
+                                            شناوری</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </basis>
+        </basis>
+
+    </basis>
+    <basis core="group" if="[##db.CodeFactorpreform.Value##] <> 0">
+        <div class="modals">
+            <div id="createObject" class="modal" style="display: block;">
+                <div class="modalBackground" onclick="hideModal('createObject');"></div>
+                <div class="modalContent" data-sys-popup-body="">
+                    <div class="modalTitle">
+                        <span>پیش قرارداد</span>
+                        <span class="closeIcon" onclick="hideModal('createObject')">
+                            <svg width="14" height="15" viewBox="0 0 14 15" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path data-sys-text="" opacity="0.8"
+                                    d="M8.05223 7.49989L13.3519 13.3409C13.6968 13.7208 13.6968 14.3351 13.3519 14.7151C13.0072 15.095 12.4498 15.095 12.1051 14.7151L6.80521 8.87405L1.50552 14.7151C1.16063 15.095 0.603404 15.095 0.258671 14.7151C-0.0862237 14.3351 -0.0862237 13.7208 0.258671 13.3409L5.55836 7.49989L0.258671 1.65889C-0.0862237 1.27896 -0.0862237 0.66466 0.258671 0.284728C0.430473 0.0952063 0.656366 0 0.882097 0C1.10783 0 1.33356 0.0952063 1.50552 0.284728L6.80521 6.12572L12.1051 0.284728C12.277 0.0952063 12.5028 0 12.7285 0C12.9542 0 13.18 0.0952063 13.3519 0.284728C13.6968 0.66466 13.6968 1.27896 13.3519 1.65889L8.05223 7.49989Z"
+                                    fill="black"></path>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="modalBody">
+                        <div class="font_15 mb-5">در ثبت پیش قرارداد خطایی رخ داده است , وضعیت پیش قرارداد :
+                            [##db.DescriptionFactorpreform.Value##]</div>
+                        <div class="modalFooter">
+                            <div class="modalButtons"><button type="button" class="modalButton accept"
+                                    data-sys-button=""
+                                    onclick="window.location='/contract/floating?s=[##db.Section.Value|(2)##]'"
+                                    data-btn-createnewuser="" data-new-user=""
+                                    data-new-user-save="برگشت به قرارداد شناوری">برگشت به تب <span
+                                        class="tab__section space"
+                                        data-tab="[##db.Section.Value|(2)##]"></span></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script type="text/javascript">
+            const tabSection = document.querySelector(".tab__section");
+            const tab = tabSection.getAttribute("data-tab");
+            const tabTexts = {
+                1: "خریدار",
+                2: "محصولات",
+                3: "مسافران",
+                4: "مالی"
+            };
+            if (tabTexts[tab]) {
+                tabSection.textContent = tabTexts[tab];
+            }
+        </script>
+    </basis>
+</basis>

@@ -1,0 +1,56 @@
+<basis core="group" name="check-version" if="'[##cms.cms.server_main_version##]' = '4'">
+    <basis core="dbsource" source="customerupload" name="list" formid="[##cms.form.formid##]"
+        permitid="[##cms.form.permitid##]" emuserid="[##cms.form.userid##]" dmnid="[##cms.cms.domainid##]">
+        <member name="image" type="list" request="imagelist" preview="" />
+    </basis>
+    <basis core="group" name="ckeck-used" if="'[##cms.form.panel##]' = 'true'">
+        <basis core="print" datamembername="list.image">
+            <face filter="RowNumber = Max(RowNumber)">
+                <input type="hidden" value="@url" class="url-file"
+                    name="_root.passengers__[##cms.form.index-passenger##].document__[##cms.form.index-doc##].link" />
+
+            </face>
+        </basis>
+    </basis>
+    <basis core="group" name="ckeck-used" if="'[##cms.form.panel##]' <> 'true'">
+        <basis core="print" datamembername="list.image">
+            <face filter="RowNumber = Max(RowNumber)">
+                <input type="hidden" value="@url" class="url-file"
+                    name="_root.documents__[##cms.form.index-doc##].url" />
+
+            </face>
+        </basis>
+    </basis>
+</basis>
+<basis core="group" name="check-version" if="'[##cms.cms.server_main_version##]' <> '4'">
+    <basis core="dbsource" source="customerupload" name="upload" ownerid="[##cms.cms.ownerid##]"
+        uploadcookie="[##cms.cookie.uploadcookie##]" permitid="[##cms.form.permitid##]" formid="[##cms.form.formid##]"
+        upload="_upload" ipaddress="[##cms.request.clientip##]" userid="[##cms.form.userid##]">
+        <member name="file" type="scalar" request="reciver" preview=""></member>
+        <params>
+            <add name="upload" value="[##cms.upload.upload##]"></add>
+        </params>
+    </basis>
+    <basis core="dbsource" source="customerupload" name="list" formid="[##cms.form.formid##]"
+        permitid="[##cms.form.permitid##]" emuserid="[##cms.form.userid##]" dmnid="[##cms.cms.domainid##]">
+        <member name="image" type="list" request="imagelist" />
+    </basis>
+    <basis core="group" name="ckeck-used" if="'[##cms.form.panel##]' = 'true'">
+        <basis core="print" datamembername="list.image">
+            <face filter="RowNumber = Max(RowNumber)">
+                <input type="hidden" value="@url" class="url-file"
+                    name="_root.passengers__[##cms.form.index-passenger##].document__[##cms.form.index-doc##].link" />
+
+            </face>
+        </basis>
+    </basis>
+    <basis core="group" name="ckeck-used" if="'[##cms.form.panel##]' <> 'true'">
+        <basis core="print" datamembername="list.image">
+            <face filter="RowNumber = Max(RowNumber)">
+                <input type="hidden" value="@url" class="url-file"
+                    name="_root.documents__[##cms.form.index-doc##].url" />
+
+            </face>
+        </basis>
+    </basis>
+</basis>
